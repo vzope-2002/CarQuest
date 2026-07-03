@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Popup</title>
+  <style>
+    .popup {
+  display: none;
+  position: fixed;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.popup-content {
+  background-color: #fefefe;
+  margin: 10% auto;
+  padding: 20px;
+  border: 1px solid #888;
+  width: 30%;
+  border-radius: 15px;
+}
+
+.close {
+  color: #aaa;
+  float: right;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+  color: black;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.paybtn {
+  background-color: #888;
+  height: 25px; width: 40px;
+  margin-left: 15px;
+  margin-top: 10px;
+  border-radius: 5px;
+}
+
+.inputs {
+  margin-top: 10px;
+  width: 150px;
+  height: 20px;
+  font-family:Verdana, Geneva, Tahoma, sans-serif ;
+}
+
+  </style>
+
+</head>
+<body>
+  <button onclick="openPaymentPopup()">Open Payment Popup</button>
+  <div id="paymentPopup" class="popup">
+    <div class="popup-content">
+      <span class="close" onclick="closePaymentPopup()">&times;</span>
+      <h2>Payment Options</h2>
+      <form id="paymentForm" onsubmit="return processPayment()">
+        <input type="radio" id="upiRadio" name="paymentMethod" value="upi" onclick="toggleUpiInput()"> UPI<br>
+        <input type="radio" id="codRadio" name="paymentMethod" value="cod"> COD<br>
+        <div id="upiInput" style="display: none;">
+          <input type="text" id="upiId" class="inputs" placeholder="Enter UPI ID"><br>
+        </div>
+        <button type="submit" class="paybtn">Pay</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="ratePopup" class="popup">
+    <div class="popup-content">
+      <span class="close" onclick="closeRatePopup()">&times;</span>
+      <h2>Enter Amount to Pay</h2>
+      <form id="rateForm" onsubmit="return processRate()">
+        <input type="number" id="amount" placeholder="Enter Amount" class="inputs"><br>
+        <button type="submit" class="paybtn">Pay</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="successPopup" class="popup">
+    <div class="popup-content">
+      <span class="close" onclick="closeSuccessPopup()">&times;</span>
+      <h2>Payment Successful</h2>
+      <p id="successMessage"></p>
+    </div>
+  </div>
+
+  <script>
+
+function openPaymentPopup() {
+  document.getElementById('paymentPopup').style.display = 'block';
+}
+
+function closePaymentPopup() {
+  document.getElementById('paymentPopup').style.display = 'none';
+}
+
+function toggleUpiInput() {
+  if (document.getElementById('upiRadio').checked) {
+    document.getElementById('upiInput').style.display = 'block';
+  } else {
+    document.getElementById('upiInput').style.display = 'none';
+  }
+}
+
+function processPayment() {
+  event.preventDefault();
+  if (document.getElementById('upiRadio').checked) {
+    var upiId = document.getElementById('upiId').value;
+    if (validateUPI(upiId)) {
+      openRatePopup();
+    } else {
+      alert("Invalid UPI ID");
+    }
+  } else {
+    // Process COD payment
+    showSuccessMessage('COD Payment Successful');
+    document.getElementById('paymentPopup').style.display = 'none';
+  }
+}
+
+function openRatePopup() {
+  document.getElementById('ratePopup').style.display = 'block';
+  document.getElementById('paymentPopup').style.display = 'none';
+}
+
+function closeRatePopup() {
+  document.getElementById('ratePopup').style.display = 'none';
+  document.getElementById('paymentPopup').style.display = 'block';
+}
+
+function processRate() {
+  event.preventDefault();
+  var amount = document.getElementById('amount').value;
+  showSuccessMessage('UPI Payment Successful with Amount: ' + amount);
+  document.getElementById('ratePopup').style.display = 'none';
+}
+
+function showSuccessMessage(message) {
+  document.getElementById('successMessage').innerText = message;
+  document.getElementById('successPopup').style.display = 'block';
+}
+
+function closeSuccessPopup() {
+  document.getElementById('successPopup').style.display = 'none';
+}
+
+function validateUPI(upiId) {
+  var upiRegex = /^\d{10}@(googlepay|paytm|apl|ybl)$/;
+  return upiRegex.test(upiId);
+}
+</script>
+</body>
+</html>

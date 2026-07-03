@@ -1,0 +1,19 @@
+body {
+    background: #4070f4;
+}
+.form-container {
+    background-color: white;
+}
+
+.form-container input[type="submit"] {
+
+    background-color: #4070f4;
+}
+
+.form-container input[type="submit"]:hover {
+    background-color: #2428a5;
+  }
+
+.form-container a {
+    color: #2428a5;
+}

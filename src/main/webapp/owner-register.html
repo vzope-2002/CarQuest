@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!----======== CSS ======== -->
+    <link rel="stylesheet" href="assets/css/owner-register-style.css">
+     
+    <!----===== Iconscout CSS ===== -->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+
+    <title>Car Owner Regisration</title> 
+</head>
+<body style="background-image: linear-gradient(15deg, #feeb94eb 0%, #62e5d5 100%);">
+    <div class="container" style="box-shadow: 10px 10px 5px black;">
+        <header>Owner Registration</header>
+
+        <form action="Car_Owner_Login_Register_Servlet" method="get">
+			<input type="hidden" name="action" value="register">
+            <div class="form first">
+                <div class="details personal">
+                    <span class="title" style="font-size: 20px;">Owner Details</span>
+
+                    <div class="fields">
+                        <div class="input-field"> 
+                            <label>Full Name</label>
+                            <input type="text" name="owner-fullname" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="input-field">
+                            <label>Email</label>
+                            <input type="text" name="email" placeholder="Enter your email" required>
+                        </div>
+
+                        <div class="input-field" >
+                            <label>Password</label>
+                            <input type="password" name="password" placeholder="Enter your password" required>
+                        </div>
+
+                        
+                        <div class="input-field">
+                            <label>Mobile Number</label>
+                            <input type="number" name="owner-mobile" placeholder="+1 888-999-7777" required>
+                        </div>
+                            
+                    </div>
+                </div>
+
+                <div class="details ID">
+                    <button class="nextBtn">
+                        <span class="btnText">Next</span>
+                        <i class="uil uil-navigator"></i>
+                    </button>
+                </div> 
+            </div>
+
+            <div class="form second">
+                <div class="details address">
+                    <span class="title">Driver Details</span>
+
+                    <div class="fields">
+                        <div class="input-field">
+                            <label>Full Name</label>
+                            <input type="text" name="driver-fullname" placeholder="Enter your name" required>
+                        </div>
+
+                        <div class="input-field">
+                            <label>Driving License Number</label>
+                            <input type="text" name="license-no" placeholder="Enter License number" required>
+                        </div>
+
+                        <div class="input-field">
+                            <label>Mobile Number</label>
+                            <input type="text" name="driver-mob-no" placeholder="+1 888-999-7777" required>
+                        </div>
+
+                    </div>
+                </div>
+
+               <br> <div class="details family">
+                    <span class="title">Car Details</span>
+
+                    <div class="fields">
+                        <div class="input-field">
+                            <label>Car Number</label>
+                            <input type="text" name="car-no" placeholder="Enter Car number" required>
+                        </div>
+
+                        <div class="input-field">
+                            <label>Sitting Capacity(+1 Driver)</label>
+                            <input type="text" name="car-type" placeholder="Enter sitting capacity" required>
+                        </div>
+
+                        <div class="input-field">
+                            <label>Car Model</label>
+                            <input type="text" name="car-model" placeholder="Enter car model" required>
+                        </div>
+                    </div>
+
+                    <div class="buttons">
+                        <div class="backBtn">
+                            <i class="uil uil-navigator"></i>
+                            <span class="btnText">Back</span>
+                        </div>
+                        
+                        <button class="sumbit" type="submit">
+                            <span class="btnText">Submit</span>
+                            <i class="uil uil-navigator"></i>
+                        </button>
+                    </div>
+                </div> 
+            </div>
+        </form>
+    </div>
+
+    <script src="assets/js/owner-register-script.js"></script>
+</body>
+</html>

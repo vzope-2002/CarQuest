@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+     <link rel="stylesheet" href=" https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-alpha1/dist/css/bootstrap.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>"
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+      <link rel="stylesheet" href="assets/css/payment.css">
+
+    
+    <!----======== CSS ======== -->
+    <link rel="stylesheet" href="assets/css/owner-register-style.css">
+
+    <link rel="stylesheet" type="text/css" href="assets/css/bootstrap.css" />
+
+     
+    <!----===== Iconscout CSS ===== -->
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.0/css/line.css">
+    
+
+    <script src="assets/js/jquery-3.7.1.js"></script>
+
+
+	  <script src="assets/js/calculate_distance.js"></script>
+    <title>Booking</title> 
+</head>
+<body style="background-image: linear-gradient(15deg, #feeb94 0%, #80d0c7 100%);">
+    <div class="container" style="box-shadow: 10px 10px 5px rgb(122, 117, 117); width: 700px; margin-left: 50px;" >
+        <header>Car Booking</header>
+
+        <form id="pick-up-form" style="margin-left: 75px; 
+                                        background-color: whitesmoke;">
+			<input type="hidden" id="ownername">
+			<input type="hidden" id="sestingcap">
+          <div style="position: absolute;">
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="feFirstName">Pick up Location</label>
+                <input type="text" class="form-control" id="pick-up-location" placeholder="Pick up location" name="pickup-location" required> </div>
+              <div class="form-group col-md-6">
+                <label for="feLastName">Drop Location</label>
+                <input type="text" class="form-control" id="drop-location" placeholder="Drop location" name="drop-location" required> </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="feEmailAddress">Pick up Date</label>
+                <input type="date" class="form-control" id="pick-up-date" placeholder="dd-mm-yyyy" name="pickup-date" required> </div>
+              <div class="form-group col-md-6" id="first-total-amt">
+                <!-- <label for="fePassword">Password</label>
+                <input type="password" class="form-control" id="fePassword" placeholder="Password"> </div> -->
+                <label for="fePassword">Total Amount</label>
+                <input type="text" class="form-control" id="first-total-amount" placeholder="Total amount" name="amount" disabled> </div>
+                 
+            </div>
+            <div class="form-group">
+              <input type="checkbox" class="" id="check" name="check">
+              <label for="fePassword">Want to book return journy</label>
+              <!--<a href="car.jsp?prevPage=booking.html"  id="newPageLink" class="btn btn-accent" style="margin-left: 30px; background-color: rgb(155, 155, 176);">View Cars</a>-->
+            </div>
+            <div class="form-group">
+              <button type="button" id="submit-btn" class="btn btn-primary launch" data-toggle="modal" data-target="#staticBackdrop"> <i class="fa fa-rocket"></i> Proceed
+   				 </button>
+            </div>
+            </div>
+    <!-- ====================== -->
+   
+            <div id="pick-up-second" class="container" style="box-shadow: 10px 10px 5px rgb(122, 117, 117); 
+                                                                width: 700px; 
+                                                                height: 600px;
+                                                                margin-left: 650px;
+                                                                margin-top: -75px;
+                                                                display: none;
+                                                                position: fixed;">
+              <div class="form-row">
+                <div class="form-group col-md-6">
+                  <label for="feFirstName">Pick up Location</label><br>
+                  <input type="text" class="form-control" id="feFirstName" placeholder="Pick up Location" name="re-pickup-location" required> </div>
+                <div class="form-group col-md-6">
+                  <label for="feLastName">Drop Location</label>
+                  <input type="text" class="form-control" id="feLastName" placeholder="Drop Location" name="re-drop-location" required> </div>
+              </div>
+              <div class="form-row" style="width: 50%;">
+                <div class="form-group col-md-6">
+                  <label for="feEmailAddress">Pick up Date</label>
+                  <input type="date" class="form-control" id="feEmailAddress" placeholder="dd-mm-yyyy" name="re-pickup-date" required> </div>
+                  
+                   <div class="form-group col-md-6" id="second-total-amt" style="display: none;">
+                <!-- <label for="fePassword">Password</label>
+                <input type="password" class="form-control" id="fePassword" placeholder="Password"> </div> -->
+                <label for="fePassword">Total Amount</label>
+                <input type="text" class="form-control" id="second-total-amount" placeholder="Total amount" name="amount" disabled> </div>
+                  
+                
+              
+              <div class="form-group" style="margin-right: 70%;">
+                <button type="button" id="sec-submit-btn" class="btn btn-primary launch" data-toggle="modal" data-target="#staticBackdrop" > <i class="fa fa-rocket"></i> Proceed
+    </button>
+              </div>
+              </div>
+              <input type="hidden" id="ownerName">
+          </form>
+          
+    </div>
+    <!-- ================================== -->
+    <div class="modal fade" id="staticBackdrop" data-backdrop="static" data-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="text-right"> <i class="fa fa-close close" data-dismiss="modal"></i> </div>
+                    <div class="tabs mt-3">
+                        <ul class="nav nav-tabs" id="myTab" role="tablist">
+                            <li class="nav-item" role="presentation"> <a class="nav-link active" id="visa-tab"
+                                    data-toggle="tab" href="#visa" role="tab" aria-controls="visa" aria-selected="true">
+                                    <span>UPI</span></a> </li>
+                            <li class="nav-item" role="presentation"> <a class="nav-link" id="paypal-tab" data-toggle="tab"
+                                    href="#paypal" role="tab" aria-controls="paypal" aria-selected="false"> 
+                                    <span>COD</span></a> </li>
+                        </ul>
+                        <div class="tab-content" id="myTabContent">
+                            <div class="tab-pane fade show active" id="visa" role="tabpanel" aria-labelledby="visa-tab">
+                                <div class="mt-4 mx-4">
+                                    <div class="form mt-3">
+                                        <div class="inputbox"> <input type="text" name="name" class="form-control" id="upiId"
+                                                required="required"> <span>Enter UPI ID</span> </div>
+                                        <!-- <div class="inputbox"> <input type="text" name="name" min="1" max="999"
+                                                class="form-control" required="required"> <span>Card Number</span> <i
+                                                class="fa fa-eye"></i> </div> -->
+                                        <div class="d-flex flex-row">
+                                            <div class="inputbox"> 
+												
+												<input type="text" name="name" min="1" max="999" id="total-amount"
+                                                    class="form-control" required="required"> <span>Total Amount to pay</span> 
+                                            </div>
+                                            <!-- <div class="inputbox"> <input type="text" name="name" min="1" max="999"
+                                                    class="form-control" required="required"> <span>CVV</span> </div> -->
+                                        </div>
+                                        <div class="px-5 pay"> <button class="btn btn-success btn-block" id="UPI" >Pay</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="paypal" role="tabpanel" aria-labelledby="paypal-tab">
+                                <div class="px-5 mt-5">
+                                    <div class="inputbox"> <input type="text" name="name" class="form-control" id="total-amt"
+                                            required="required"> <span>Total Amount to pay</span> </div>
+                                    <div class="pay px-5"> <button class="btn btn-primary btn-block" id="COD">Done</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+    
+    <script>
+        $(document).ready(function(){
+           $("#check").change(function(){
+               $("#pick-up-second").toggle();
+               $("#submit-btn").toggle();
+               if(this.checked) {
+					$("#first-total-amt").hide();
+					$("#second-total-amt").show();
+				}else {
+					$("#first-total-amt").show();
+				}
+            });        
+          });
+          
+    var drop_location = document.getElementById("drop-location");
+  drop_location.addEventListener('blur', calculate_lat_long);
+  
+  var feLastName = document.getElementById("feLastName");
+  feLastName.addEventListener('blur', calculate_second_journey);
+  
+ // var upipaybtn = document.getElementById("upipaybtn");
+  //upipaybtn.addEventListener('click', submitForm);
+   var check = document.getElementById("check");
+  
+    var totalamt = document.getElementById("total-amt");
+	   var totalamount = document.getElementById("total-amount");   
+   
+   var sec_submit_btn = document.getElementById("sec-submit-btn");
+  sec_submit_btn.addEventListener('click', setAmt); 
+  
+   var submit_btn = document.getElementById("submit-btn");
+  submit_btn.addEventListener('click', setAmt); 
+  var amt;
+  
+  function setAmt(){
+	   var first_two_amt = document.getElementById('first-total-amount').value;
+   var second_two_amt = document.getElementById('second-total-amount').value;
+	  console.log("Entered..................");
+	  
+	   if(check.checked) {
+		   		amt = second_two_amt
+			   totalamt.value=second_two_amt;
+			   totalamount.value=second_two_amt;   
+		   }else {
+			   console.log("not checked....");
+			   console.log(first_two_amt);
+			   amt = first_two_amt
+			    totalamt.value=first_two_amt;
+			   totalamount.value=first_two_amt;
+		   }
+  }
+  
+  var upibtn = document.getElementById("UPI");
+  var codbtn = document.getElementById("COD");
+  var buttonId;
+  var mode;
+  upibtn.addEventListener('click', handleButtonClick);
+  codbtn.addEventListener('click', handleButtonClick);
+  
+  function handleButtonClick(event) {
+    // Get the ID of the clicked button
+     buttonId = event.target.id;
+     if(buttonId == "UPI")
+     	mode = "UPI";
+     else
+     	mode = "COD";
+    
+    // Log the ID of the clicked button
+    console.log('Clicked button:', mode);
+}
+
+ upibtn.addEventListener('click',submitForm);
+ codbtn.addEventListener('click',submitForm);
+  function submitForm(event) {
+    
+    event.preventDefault();
+        var pickup_location = document.getElementById('pick-up-location').value;
+        var drop_location = document.getElementById('drop-location').value;
+        var pick_up_date = document.getElementById('pick-up-date').value;
+        var first_total_amount = document.getElementById('first-total-amount').value;
+        var re_pick_up_location = document.getElementById('feFirstName').value;
+         var re_drop_location = document.getElementById('feLastName').value;
+          var re_pick_up_date = document.getElementById('feEmailAddress').value;
+           var second_total_amount = document.getElementById('second-total-amount').value;
+           var ownerName = document.getElementById('ownerName').value;
+           var upiId = document.getElementById("upiId").value;
+          
+
+           if(check.checked) {
+			   first_total_amount = null;
+		   }else {
+			   re_pick_up_location=null;
+			   re_drop_location=null;
+			   re_pick_up_date=null;
+			   second_total_amount=null;
+		   }
+		   
+           
+        var xhr = new XMLHttpRequest();
+        xhr.open('POST', '/CarQuest/Booking_Journey_Servlet', true);
+        xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+        xhr.onreadystatechange = function () {
+            if (xhr.readyState == 4 && xhr.status == 200) {
+               
+                $('.signup, .login').addClass('switched');
+                setTimeout(function () { $('.signup, .login').hide(); }, 700);
+                setTimeout(function () { $('.brand').addClass('active'); }, 300);
+                setTimeout(function () { $('.heading').addClass('active'); }, 600);
+                setTimeout(function () { $('.success-msg p').addClass('active'); }, 900);
+                setTimeout(function () { $('.success-msg a').addClass('active'); }, 1050);
+                setTimeout(function () { $('.form').hide(); }, 700);
+            }
+        };
+        xhr.send('pickup_location=' + encodeURIComponent(pickup_location) + '&drop_location=' + encodeURIComponent(drop_location) + '&pick_up_date=' + encodeURIComponent(pick_up_date)+ '&first_total_amount=' + encodeURIComponent(first_total_amount)+ '&re_pick_up_location=' + encodeURIComponent(re_pick_up_location)+ '&re_drop_location=' + encodeURIComponent(re_drop_location)+ '&re_pick_up_date=' + encodeURIComponent(re_pick_up_date)+ '&second_total_amount=' + encodeURIComponent(second_total_amount)+ '&ownerName=' + encodeURIComponent(ownerName)+ '&upiId=' + encodeURIComponent(upiId)+ '&amt=' + encodeURIComponent(amt)+ '&paymentMode=' + encodeURIComponent(mode));
+        window.location.href="index.html";
+    }
+
+</script>
+
+</body>
+</html>
